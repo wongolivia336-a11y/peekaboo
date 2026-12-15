@@ -25,6 +25,8 @@
 
 ## 工具选择
 
+[本版 MP4](../../exports/PEEKABOO-exposure-v5-animatic.mp4) 由 Edge 按整数帧输出。FFmpeg 完整解码得到 2160 帧、90.00 秒、24 fps、1448 × 1086、4:3、H.264 High yuv420p，无音轨。文件 14,682,214 字节，SHA-256 为 `12fedeaba8d53373a07a5ba74fa3ab75abcf0152a045d7a7ebe25ff80424ed33`。[编辑器截图](../../edits/evidence/exposure-v5/editor.jpg) 取自 f915。实际点击下一帧到 f916，切换遮罩、角色与原图后跳转 v4，仍在 f916。
+
 本地已存在 lemo-wake 和 lemo-opuscar。延用前期核验，未把插件命令当作本次渲染步骤。Wake 的分层流程有参考价值，本版直接使用仓库已有修补板，未运行生成式视频或新修复模型。Opuscar 的绘画实验没有直接移植。Remotion 与 Motion Canvas 未成为运行依赖。没有安装 Blender 或 Krita。现有 2D 机位适合 PixiJS 网格和原画裁片。只有需要三维绕拍或多关节承重参考时才值得搭 Blender 简模。
 
 - [Krita 逐帧动画](https://docs.krita.org/en/user_manual/animation.html) 适用于上表的补画环节。[PixiJS Mesh](https://pixijs.com/8.x/guides/components/scene-objects/mesh) 适用于保持边界的微动作。[Blender Grease Pencil](https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html) 可用于将手绘线条放入真实三维机位。
