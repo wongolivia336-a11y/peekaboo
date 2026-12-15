@@ -1,5 +1,6 @@
 import { createSevenShotScene } from "./film/createSevenShotScene";
-import { FPS, HEIGHT, SHOTS, TOTAL_FRAMES, TOTAL_SECONDS, WIDTH, formatTime } from "./film/timeline";
+import { FPS, HEIGHT, SHOTS, TOTAL_FRAMES, WIDTH, formatTime, frameAtTime, clampFrame } from "./film/timeline";
+import { createExposureScene, notes } from "./film/createExposureScene";
 import "./styles.css";
 
 type ShotMeta = (typeof SHOTS)[number];
@@ -27,12 +28,16 @@ if (captureMode) document.body.classList.add("capture-mode");
 
 const PIXI = (globalThis as any).PIXI;
 const app = new PIXI.Application();
-await app.init({ width: WIDTH, height: HEIGHT, background: "#171814", antialias: true, resolution: 1, autoDensity: false, autoStart: false });
+await app.init({ width: WIDTH, height: HEIGHT, background: "#171814", antialias: true, resolution: 1, autoDensity: false, autoStart: false, preserveDrawingBuffer: captureMode });
 app.ticker.stop();
 stageHost.appendChild(app.canvas);
 app.canvas.setAttribute("aria-label", "PEEKABOO 1448 by 1086 animated frame");
 
-const scene = await createSevenShotScene();
+const legacy = params.get("cut")==="v4";
+const scene = legacy ? await createSevenShotScene() : await createExposureScene();
+const gains:Record<string,number> = {};
+const switchCut=document.querySelector<HTMLAnchorElement>("#switch-cut")!;
+switchCut.textContent=legacy ? "查看摄影表版" : "对照旧剪辑 v4";
 app.stage.addChild(scene.root);
 loading.remove();
 
@@ -51,8 +56,9 @@ const intensityInput = document.querySelector<HTMLInputElement>("#intensity")!;
 const intensityReadout = document.querySelector<HTMLOutputElement>("#intensity-readout")!;
 const originalMode = document.querySelector<HTMLSelectElement>("#source-mode")!;
 
-let frame = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(requestedFrame)));
-let playing = !captureMode && !reducedMotion;
+scrub.max=String(TOTAL_FRAMES-1);
+let frame = clampFrame(requestedFrame);
+let playing = !captureMode && !reducedMotion && !params.has("frame");
 let playAnchor = performance.now();
 let playAnchorFrame = frame;
 let exporting = false;
@@ -66,7 +72,7 @@ function activeShot(): ShotMeta {
 }
 
 function drawFrame(nextFrame: number): void {
-  frame = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(nextFrame)));
+  frame = clampFrame(nextFrame);
   scene.renderAtFrame(frame);
   app.renderer.render(app.stage);
 }
@@ -92,9 +98,13 @@ function updateUi(): void {
   shotCaption.textContent = displayName;
   shotTitle.textContent = displayName;
   shotClock.textContent = `${localTime.toFixed(2).padStart(5, "0")} / ${shotDuration.toFixed(2).padStart(5, "0")}`;
-  shotStatus.textContent = shot.status.toUpperCase().replaceAll("-", " ");
-  motionNote.textContent = shot.animation;
-  layerName.textContent = `当前素材：${shot.layers.join(" · ")}`;
+  const note=legacy ? undefined : notes[shot.id];
+  shotStatus.textContent = note?.[0] ?? shot.status.toUpperCase().replaceAll("-", " ");
+  motionNote.textContent = note?.[1] ?? shot.animation;
+  layerName.textContent = note?.[2] ?? shot.layers.join(" · ");
+  switchCut.href="?cut="+(legacy?"v5":"v4")+"&frame="+frame;
+  intensityInput.value=String(gains[legacy?"all":shot.id]??1);
+  intensityReadout.value=Math.round(Number(intensityInput.value)*100)+"%";
   trackHost.querySelectorAll<HTMLButtonElement>(".shot-segment").forEach((button) => {
     button.classList.toggle("active", button.dataset.shot === shot.id);
   });
@@ -106,7 +116,8 @@ function fitCanvas(): void {
   app.canvas.style.width = `${Math.round(WIDTH * scale)}px`;
   app.canvas.style.height = `${Math.round(HEIGHT * scale)}px`;
 }
-new ResizeObserver(fitCanvas).observe(stageHost);
+const resize=new ResizeObserver(fitCanvas);
+resize.observe(stageHost);
 fitCanvas();
 
 for (const shot of SHOTS) {
@@ -140,9 +151,23 @@ document.querySelector<HTMLButtonElement>("#reset")!.addEventListener("click", (
 document.querySelector<HTMLButtonElement>("#previous-frame")!.addEventListener("click", () => { playing = false; pauseSoundtrack(); seek(frame - 1); });
 document.querySelector<HTMLButtonElement>("#next-frame")!.addEventListener("click", () => { playing = false; pauseSoundtrack(); seek(frame + 1); });
 scrub.addEventListener("input", () => { playing = false; pauseSoundtrack(); seek(Number(scrub.value)); });
-originalMode.addEventListener("change", () => scene.setSourceMode(originalMode.value as "separated" | "original"));
+originalMode.addEventListener("change", () => {
+  scene.setSourceMode(originalMode.value as "separated" | "original");
+  drawFrame(frame);
+});
+window.addEventListener("keydown", event=>{
+  if (exporting || captureMode || (event.target as HTMLElement)?.matches("input,select,button")) return;
+  if(event.code==="Space") {
+    event.preventDefault();
+    document.querySelector<HTMLButtonElement>(playing?"#pause":"#play")!.click();
+  } else if(event.code==="ArrowLeft" || event.code==="ArrowRight") {
+    event.preventDefault(); playing=false; pauseSoundtrack();
+    seek(frame+(event.code==="ArrowRight"?1:-1));
+  }
+});
 intensityInput.addEventListener("input", () => {
   const value = Number(intensityInput.value);
+  gains[legacy?"all":activeShot().id]=value;
   intensityReadout.value = `${Math.round(value * 100)}%`;
   scene.setMotionIntensity(value);
   app.renderer.render(app.stage);
@@ -169,6 +194,7 @@ document.querySelector<HTMLInputElement>("#audio-file")!.addEventListener("chang
   soundtrack = new Audio(soundtrackUrl);
   soundtrack.preload = "auto";
   soundtrack.loop = false;
+  await audioContext?.close();
   audioContext = new AudioContext();
   audioDestination = audioContext.createMediaStreamDestination();
   const source = audioContext.createMediaElementSource(soundtrack);
@@ -223,7 +249,7 @@ async function exportVideo(): Promise<void> {
   };
   recorder.start(1000);
   if (soundtrack) { soundtrack.currentTime = 0; await soundtrack.play().catch(() => undefined); }
-  exportStatus.textContent = "正在逐帧录制 90 秒；请保持标签页打开…";
+  exportStatus.textContent = "实时录制中，请保持标签页打开…";
   const captureTick = (now: number): void => {
     const elapsed = now - start;
     const next = Math.min(TOTAL_FRAMES - 1, Math.floor(elapsed * FPS / 1000));
@@ -260,8 +286,9 @@ function previewTick(now: number): void {
 drawFrame(frame);
 updateUi();
 (window as any).__PEEKABOO__ = {
-  seekFrame: (next: number) => { playing = false; seek(next); },
-  renderAtFrame: (next: number) => { drawFrame(next); updateUi(); },
+  seekFrame: (next: number) => { playing = false; pauseSoundtrack(); seek(next); },
+  renderAtFrame: (next: number) => { playing = false; drawFrame(next); updateUi(); },
+  renderAtTime: (seconds: number) => { playing = false; seek(frameAtTime(seconds)); },
   startExport: exportVideo,
   dimensions: [WIDTH, HEIGHT],
   fps: FPS,
@@ -271,6 +298,8 @@ if (params.get("autoExport") === "1") window.setTimeout(() => { void exportVideo
 if (!captureMode) requestAnimationFrame(previewTick);
 
 window.addEventListener("beforeunload", () => {
+  resize.disconnect();
+  void audioContext?.close();
   pauseSoundtrack();
   if (soundtrackUrl) URL.revokeObjectURL(soundtrackUrl);
   scene.destroy();

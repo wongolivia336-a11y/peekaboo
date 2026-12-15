@@ -1,5 +1,19 @@
 # Assets Manifest / 素材清单
 
+## 2026-12-15 · 摄影表实验 v5
+
+本版读取已有 PNG。SHA-256 与时间轴由 `npm test` 复验，母版 `assets/images/IMG-001-tree-hide-v01.png` 为 `5bdda3d0d314a20af09df6ef1480ccc888a002ee5a3054228e88857c2c9730f4`。第三张分镜图继续独立归档。其他镜头用 `assets/frames/SH0N-v01.png`。手绘补画和空底需求见 [EXP-004](experiments/EXP-004-exposure-sheet.md)。
+
+|镜头|读取的分层材料与用途|
+|---|---|
+|01、02|film-v2/SH01、SH02 的 plate-clean-v2.png。旧底板含推断像素。原画按路径裁出四个远景小孩与跑步女孩，关节位置见 runners.ts。左侧数数的孩子在底板上。|
+|02|concepts/characters/climb-frames-v3 原有 40 张透明画稿，本版择用 26 张，画号在 exposure.ts。|
+|03、04、05、06|layers/film-v2/generated-plates 的对应 PNG 仅在局部遮罩内使用。03 和 06 以原画区块覆盖推断区域，人物与周围纹理一起固定边缘。05 前景人物与树干共用保留区。|
+|04、05|concepts/characters/searcher-frames-v1 的 16 张中用 1 至 5。shadeEyes.ts 从 3、4 号切出肩肘腕，运行时生成六张过渡姿势。|
+|07|原画内已有男孩。使用原位置裁片，未虚构被遮住的树皮。|
+
+遮罩、裁片与形变权重在 src/film 下以源码保存，运行时由 Canvas 和 PixiJS 组合。没有改写母版。所有截图、裁切审片表、重复寻帧数据见 [evidence](../edits/evidence/exposure-v5/)。
+
 ## IMG-001 · tree hide
 
 - **本次用户实际提供**：2026-11-11，聊天中上传的一张 PNG。
