@@ -36,19 +36,19 @@
         <section class="performance-block">
           <div class="section-head"><span>当前镜头演出</span><span id="shot-status" class="status-chip">LAYERED ANIMATIC</span></div>
           <p id="motion-note" class="motion-note"></p>
-          <label class="range-control">动作幅度 <output id="intensity-readout">100%</output>
+          <label class="range-control">本镜局部形变 <output id="intensity-readout">100%</output>
             <input id="intensity" type="range" min="0" max="1.5" step="0.01" value="1" />
           </label>
         </section>
         <section class="inspect-block">
-          <div class="section-head"><span>合成检查</span></div>
+          <div class="section-head"><span>合成检查</span><a id="switch-cut" class="music-store-link" href="?cut=v4">对照旧剪辑</a></div>
           <label class="select-control">画面
             <select id="source-mode"><option value="separated">分层合成</option><option value="original">原图 A / B</option></select>
           </label>
           <div class="toggle-row">
             <label><input id="layer-background" type="checkbox" checked />背景板</label>
             <label><input id="layer-characters" type="checkbox" checked />角色层</label>
-            <label><input id="show-masks" type="checkbox" />显示遮罩</label>
+            <label><input id="show-masks" type="checkbox" />遮罩与定位</label>
           </div>
           <div id="layer-name" class="layer-name">当前素材：SH01 原画 + 4 个远景跑动角色</div>
         </section>
@@ -64,7 +64,7 @@
           <div class="section-head"><span>渲染</span><span class="muted">1448 × 1086</span></div>
           <div class="export-actions">
             <button id="export-frame" type="button">导出当前帧 PNG</button>
-            <button id="export-video" class="primary-button" type="button">录制 90 秒 WebM</button>
+            <button id="export-video" class="primary-button" type="button">实时录制 WebM</button>
           </div>
           <div id="export-status" role="status">确定性帧定位 · 2160 帧 · 24 fps</div>
         </section>

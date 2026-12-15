@@ -4,8 +4,12 @@ dist/
 .deps/
 _handoff_import_*/
 .img2threejs/
-.agents/skills/
-.agents/skills/**
+.agents/skills/*
+!.agents/skills/painted-cels/
+edits/evidence/edge-*/
+edits/evidence/edge-smoke.png
+edits/exports/exposure-frames/
+*.partial.mp4
 .edge-capture*/
 .edge-*/
 edits/audit/

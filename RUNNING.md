@@ -1,4 +1,50 @@
-# PEEKABOO — Workprint runner
+# PEEKABOO · 摄影表实验 v5
+
+直接看 [MP4 预演](exports/PEEKABOO-exposure-v5-animatic.mp4) 或 [浏览器审片表](edits/evidence/exposure-v5/seven-shots.jpg)。要改动作请使用本分支的源码。启动前确认终端在含 package-lock.json 的项目根目录。
+
+## 交互预览
+
+本机使用 Node 24、npm、Edge 和 WebGL 2。页面从 public/vendor 加载现有的 PixiJS 8.22.0，npm 提供对应类型、TypeScript 和 Vite。开发时运行
+
+```sh
+npm ci
+npm test
+npm run dev
+```
+
+进入 [预览](http://127.0.0.1:5173/) 或直接定位 [试踩](http://127.0.0.1:5173/?frame=322)、[原画中性帧](http://127.0.0.1:5173/?frame=480)、[遮光](http://127.0.0.1:5173/?frame=915)、[旧剪辑同帧](http://127.0.0.1:5173/?cut=v4&frame=915)。带 frame 参数或系统开启减少动态时从暂停开始。点击镜头条、拖动滑块或按 ±1f。焦点在画面上时，空格切换播放，左右键逐帧。原图 A/B 会去掉演员替换、变形和摄影机。切回分层合成后可以单看底板、表演区和遮罩。调试标记中的椭圆是作用范围，黄圈是定位点。SH07 无空底，单看背景时故意保留空洞。
+
+调整本镜局部形变只影响当前镜头次动作。浏览器调节值仅本次预览有效。持久修改在以下位置完成。
+
+- [时间轴](production/shotlist-v1.json) 规定七镜起止、时长、帧率、尺寸及母版路径。旧版备注与 transition_frames 供 v4 参考。v5 的演出与镜头状态在 [场景](src/film/createExposureScene.ts) 管理，切点用硬切。调整时长要同步调整后续入出点、总长、验收帧和局部节拍。
+- [摄影表](src/film/exposure.ts) 每条写入局部起始帧、画稿号、画内支点和场景目标点。[跑步](src/film/runners.ts) 与 [遮光](src/film/shadeEyes.ts) 存放关节切片和步态。局部起始帧从零起算，画稿号从 1 起算。
+- 控制台 `window.__PEEKABOO__.seekFrame(933)` 和 `window.__PEEKABOO__.renderAtTime(38.875)` 对应同一格。加 `?capture=1` 隐藏操作区。可导入本地音乐试听，网页 WebM 是实时录制，可能丢帧。仓库不含 Swallow 录音。
+
+## 离线审片与导出
+
+需要 Python、Playwright 和支持 libx264 的 FFmpeg。脚本优先调用 PATH 上的 ffmpeg，找不到时用 imageio-ffmpeg。默认使用本机已安装的 Edge，无需下载浏览器。其他 Chromium 环境可在命令后加 `-- --browser chrome` 或安装 Playwright Chromium 后加 `-- --browser chromium`。每次修改源码后先 build，导出仅读取 dist。
+
+```sh
+python -m pip install playwright imageio-ffmpeg
+npm run build
+npm run review:film
+npm run export:film
+```
+
+仅导出 SH03 的前 10 秒，或单独存一组无损原尺寸 PNG 做放大检查
+
+```sh
+npm run export:film -- --start 480 --stop 720
+npm run export:frames -- --start 907 --stop 922
+```
+
+stop 为排他端点。MP4 写入 exports，PNG 写入 edits/exports/exposure-frames。审片会刷新 edits/evidence/exposure-v5。先复制需要保留的旧输出或修改版本名再重跑。Python 只提供本机静态服务器、控制浏览器并传送帧。影片图像由同一 WebGL 场景按整数帧生成。默认 MP4 走高质量 JPEG 中间流和 H.264 4:2:0 有损压缩。原画保真检验取自压缩前的画布，不能用 MP4 做逐像素对比。
+
+---
+
+## 旧版 Canvas 工作记录
+
+下文保留早期交接记录。旧代理图、临时路径、旧的启动和导出命令不适用于上面的摄影表分支。
 
 **Status:** seven-shot, 90-second code-animated **WORKPRINT**, not a finished character-animated film. No sound is shipped. All seven picture assets come from the 2026-11-11 chat upload. All original paintings remain unaltered in `assets/frames/` in the downloadable handoff. GitHub hosts explicitly labeled JPEG painting proxies until original PNG upload can be completed.
 

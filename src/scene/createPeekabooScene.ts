@@ -62,17 +62,17 @@ function outlineFor(bbox: readonly [number, number, number, number]): Graphics {
 
 export async function createPeekabooScene(replacementBoyTexture?: Texture): Promise<SceneRefs> {
   const assetSources = {
-    source: "/assets/images/IMG-001-tree-hide-v01.png",
-    underlay: "/assets/layers/film-v2/SH03/plate-clean-v2.png",
-    leafLeft: "/assets/layers/foliage-left.png",
-    leafMiddle: "/assets/layers/foliage-middle.png",
-    leafFront: "/assets/layers/foliage-front.png",
-    boy: "/assets/layers/boy.png",
-    shadow: "/assets/layers/shadow.png",
-    maskLeft: "/assets/masks/foliage-left.png",
-    maskMiddle: "/assets/masks/foliage-middle.png",
-    maskFront: "/assets/masks/foliage-front.png",
-    maskBoy: "/assets/masks/boy.png",
+    source: new URL("../../assets/images/IMG-001-tree-hide-v01.png", import.meta.url).href,
+    underlay: new URL("../../assets/layers/film-v2/SH03/plate-clean-v2.png", import.meta.url).href,
+    leafLeft: new URL("../../assets/layers/foliage-left.png", import.meta.url).href,
+    leafMiddle: new URL("../../assets/layers/foliage-middle.png", import.meta.url).href,
+    leafFront: new URL("../../assets/layers/foliage-front.png", import.meta.url).href,
+    boy: new URL("../../assets/layers/boy.png", import.meta.url).href,
+    shadow: new URL("../../assets/layers/shadow.png", import.meta.url).href,
+    maskLeft: new URL("../../assets/masks/foliage-left.png", import.meta.url).href,
+    maskMiddle: new URL("../../assets/masks/foliage-middle.png", import.meta.url).href,
+    maskFront: new URL("../../assets/masks/foliage-front.png", import.meta.url).href,
+    maskBoy: new URL("../../assets/masks/boy.png", import.meta.url).href,
   } as const;
   const loadTexture = (src: string): Promise<Texture> => new Promise((resolve, reject) => {
     const image = new Image();

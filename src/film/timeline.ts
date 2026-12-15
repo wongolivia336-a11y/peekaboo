@@ -20,7 +20,7 @@ export interface FrameAddress {
 }
 
 export function clampFrame(value: number): number {
-  return Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(value)));
+  return Number.isFinite(value) ? Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(value))) : 0;
 }
 
 export function locateFrame(value: number): FrameAddress {

@@ -6,13 +6,12 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "baseUrl": ".",
-    "paths": { "*": [".deps/node_modules/*"] },
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": []
+    "types": ["vite/client"]
   },
   "include": ["src"]
 }

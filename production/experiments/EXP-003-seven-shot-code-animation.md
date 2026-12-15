@@ -1,5 +1,7 @@
 # EXP-003 — Seven-shot code animation / 2026-11-11
 
+2026-12-15 更新 · 此页记录早期 Canvas 预演。[EXP-004](EXP-004-exposure-sheet.md) 记录后续 PixiJS 摄影表、修复对照与仍缺的画稿。旧输出与实验说明均保留。
+
 ## Approach
 
 Preserved the seven 1448×1086 user-provided painted keyframes and the separately recovered original chat visual master. Produced 22 PNG layer sprites using manual rough matte regions and limited local OpenCV Telea inpainting. All masks and source generation remain editable in `tools/prepare_layers.py`. Inpainting is a **temporary guessed background**, not recovered hidden painting. Never overwritten original images.

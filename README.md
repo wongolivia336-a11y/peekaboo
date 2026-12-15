@@ -1,5 +1,13 @@
 # PEEKABOO / 还没有找到我
 
+## 2026-12-15 · 摄影表实验 v5
+
+[90 秒无声预演](exports/PEEKABOO-exposure-v5-animatic.mp4) · [七镜头浏览器截图](edits/evidence/exposure-v5/seven-shots.jpg) · [启动与逐帧导出](RUNNING.md) · [实验记录与补画清单](production/experiments/EXP-004-exposure-sheet.md) · [制作 Skill](.agents/skills/painted-cels/SKILL.md)
+
+从 SH04 的 [八格动作](edits/evidence/exposure-v5/shade.jpg) 看这次实验。孔兆年的右脚停在阴影里，他把手慢慢抬到眉间。下一镜切到男孩肩后，先让两个人对视，再让树下的人移开眼睛。全片仍是可改动的预演，翻上树枝的部分尚缺画稿。
+
+以下保留早期创作记录和当时的工具选择。
+
 > 一部关于“渴望隐藏，却在真正不被看见时感到恐惧”的无对白实验动画。
 > An experimental animated short about wanting to disappear — and fearing that you already have.
 
