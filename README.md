@@ -1,4 +1,21 @@
-# PEEKABOO / 还没有找到我
+# 寂寞的游戏 · Peekaboo
+
+**编导与制作　我与多米**　·　动画短片　·　2026　·　2 分钟
+
+第一次，他跑得比我快，到了粉笔线还回过头来等我。
+第二次，我躲到树上，故意把一只鞋伸了出去。
+
+[**播放或下载有声版 MP4**](https://raw.githubusercontent.com/wongolivia336-a11y/peekaboo/main/public/film/peekaboo.mp4)　·　[手机封面](edits/evidence/paper/mobile.png)　·　[46 段剪辑表](production/shotlist-A04.csv)　·　[放映与运行](RUNNING.md)
+
+[![《寂寞的游戏》网页放映室，点击打开 MP4](edits/evidence/paper/desktop.png)](https://raw.githubusercontent.com/wongolivia336-a11y/peekaboo/main/public/film/peekaboo.mp4)
+
+下载仓库后双击 [index.html](index.html)，点树放映。点糖果读故事，翻开绿色分镜本看八张原帧，点橘色凉鞋看主创，点红花读幕后。第六页和第七页值得来回翻一次。
+
+这版有声短片用 Blender 制作。灵感来自袁哲生的同名小说。钢琴由 Donald Betts 演奏，Courtesy of Musopen。数数采用合成语音。[网页画稿、片尾署名与检查记录](production/experiments/EXP-005-paper-theatre.md) 收录了具体版本和来源。
+
+## 历史制作档案
+
+以下是《还没有找到我》阶段的七镜头分层实验。运行开发服务器后，可在「幕后」进入独立的逐帧工作台。
 
 ## 2026-12-15 · 摄影表实验 v5
 

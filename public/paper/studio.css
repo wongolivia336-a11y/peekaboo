@@ -1,0 +1,22 @@
+@font-face {
+  font-family: Notebook;
+  src: url("./notebook.woff2") format("woff2");
+  font-display: swap;
+}
+body:not(.capture-mode) { background: #24271f; }
+.screen-top a, .editor .eyebrow, .editor h1 {
+  font-family: Notebook, KaiTi, cursive;
+  font-weight: 400;
+  color: #ffb374;
+}
+.screen-top a { text-decoration: none; font-size: 16px; }
+.screen-top a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.editor .eyebrow { font-size: 15px; letter-spacing: .05em; }
+.editor h1 { font-size: 32px; color: #fff2d7; }
+.editor .section-head { font: 16px/1.35 Notebook, KaiTi, cursive; color: #ffe0ac; }
+.editor :is(button, select, label.file-button) { border-radius: 5px; }
+.editor :is(button, select):focus-visible { outline: 2px solid #ffb374; outline-offset: 2px; }
+.editor .primary-button { background: #475e39; }
+.editor :is(.subhead, .motion-note, .toggle-row label, .range-control, .select-control) { color: #c8c3b4; }
+.editor .transport { flex-wrap: wrap; }
+.editor .shot-track { font-family: "Segoe UI", sans-serif; }
