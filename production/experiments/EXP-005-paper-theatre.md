@@ -12,7 +12,7 @@
 
 ## 版本和署名
 
-- [A04](../../public/film/peekaboo.mp4) 的 [剪辑表](../shotlist-A04.csv) 含 44 个镜头及两张字卡。896 × 672，24 fps，2,880 帧，H.264 和立体声 AAC。画面和声音沿用 A04。文件 38,427,877 字节，SHA-256 为 `8075d4c8e9f0e221a1e46bb4132adf2146fa29818d1fef28f1eb0c095a61f58e`。
+- [A04](https://github.com/wongolivia336-a11y/peekaboo/blob/7e0770203bffc3578230838918b93650b0015d8c/public/film/peekaboo.mp4) 的 [剪辑表](../shotlist-A04.csv) 含 44 个镜头及两张字卡。896 × 672，24 fps，2,880 帧，H.264 和立体声 AAC。画面和声音沿用 A04。文件 38,427,877 字节，SHA-256 为 `8075d4c8e9f0e221a1e46bb4132adf2146fa29818d1fef28f1eb0c095a61f58e`。
 - 文学灵感来自袁哲生《寂寞的游戏》。页面上的第一人称文字为本片创作。数数声是 Microsoft Yaoyao 普通话合成试音。钢琴采用 [Robert Schumann · Kinderszenen, Op. 15, No. 1](https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_i._of_foreign_lands_and_peoples.ogg)，Donald Betts 演奏，Courtesy of Musopen。Swallow《Peekaboo》只作早期选曲参考。此处记录放映版本，未核验具体比赛的首发或授权要求。
 - 仓库保留早期 90 秒 PixiJS 实验的全部功能。两分钟版本采用 Blender 制作，本站收录有声 MP4、八张放映用原帧及剪辑表。Blender 工程、独立音轨、第三方模型及全部源序列留在本地工作包。
 - 中文排印采用 [小赖字体 v3.126](https://github.com/lxgw/kose-font/releases/tag/v3.126)，随附 [SIL OFL 1.1](../../public/paper/OFL.txt)。网页子集重命名为 Peekaboo Notebook。更新文案时用装有 fonttools 和 brotli 的 Python 执行 `python scripts/subset-notebook.py /path/to/Xiaolai-Regular.ttf`。英文片名、发芽的 o、数数和按钮蜡笔底色在 index.html 里用路径绘制。

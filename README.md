@@ -11,7 +11,7 @@
 
 下载仓库后双击 [index.html](index.html)，点树放映。点糖果读故事，翻开绿色分镜本看八张原帧，点橘色凉鞋看主创，点红花读幕后。第六页和第七页值得来回翻一次。
 
-这版有声短片用 Blender 制作。灵感来自袁哲生的同名小说。钢琴由 Donald Betts 演奏，Courtesy of Musopen。数数采用合成语音。[网页画稿、片尾署名与检查记录](production/experiments/EXP-005-paper-theatre.md) 收录了具体版本和来源。
+这版有声短片用 Blender 制作。灵感来自袁哲生的同名小说。钢琴由 Donald Betts 演奏，Courtesy of Musopen。[A05 片头](edits/evidence/paper/count.png) 用粉笔数字默数到十，钢琴随后响起。[片头改动与检查](production/experiments/EXP-006-silent-count.md) 记录了数数的节拍。[网页画稿、片尾署名与检查记录](production/experiments/EXP-005-paper-theatre.md) 收录了具体版本和来源。
 
 ## 历史制作档案
 

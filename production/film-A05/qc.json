@@ -1,0 +1,9 @@
+{
+  "fps": 24,
+  "frames": 2880,
+  "same_video_frames_from": 204,
+  "match": 2677,
+  "first_piano_above_minus80_db_seconds": 8.13983,
+  "digital_silence_first_8s": true,
+  "same_aac_from_8_064s": true
+}
